@@ -4,6 +4,7 @@ end, {nargs=0, desc="open config dir"})
 
 vim.api.nvim_create_user_command('UpdatePlugins', function ()
 	vim.pack.update()
+	vim.cmd('write')
 	-- https://neovim.io/doc/user/vimfn/#exists()
 	-- returns: 2 full match with a command
 	if vim.fn.exists(":TSUpdate")>0 then vim.cmd('TSUpdate') end
