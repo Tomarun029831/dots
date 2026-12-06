@@ -2,13 +2,22 @@ vim.api.nvim_create_user_command('Config', function ()
 	vim.cmd.edit(vim.fn.stdpath('config'))
 end, {nargs=0, desc="open config dir"})
 
-vim.api.nvim_create_user_command('UpdatePlugins', function ()
-	vim.pack.update()
-	vim.cmd('write')
+-- https://neovim.io/doc/user/lua/#vim.system()
+-- https://neovim.io/doc/user/starting/#-Es
+-- ... Use -c or "+" to send commands.
+-- https://neovim.io/doc/user/starting/#--headless
+vim.api.nvim_create_user_command('UpdatePlugins', function()
 	-- https://neovim.io/doc/user/vimfn/#exists()
 	-- returns: 2 full match with a command
-	if vim.fn.exists(":TSUpdate")>0 then vim.cmd('TSUpdate') end
-end, {nargs=0, desc = "To confirm all updates execute :write. To discard updates execute :quit."})
+	if vim.fn.exists(':TSUpdate') > 0 then vim.cmd('TSUpdate') end
+
+	vim.system({ 'nvim', '--headless', '+lua vim.pack.update()', '+write', '+qall!', },
+		{ text=true }, function(obj)
+			vim.schedule(function()
+				vim.notify(obj.stdout..obj.stderr, vim.log.levels.INFO)
+			end)
+		end)
+end, { nargs = 0, desc = 'Update plugins and Tree-sitter parsers headlessly', })
 
 vim.api.nvim_create_user_command('RefreshPlugins', function()
 	if vim.pack.get then
