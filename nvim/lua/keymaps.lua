@@ -15,7 +15,13 @@ require('mini.pick').setup({
 -- escape from terminal-mode with Ctrl + /
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>')
 -- stop highlight
-vim.keymap.set('n', '<ESC>', '<cmd>nohlsearch<CR>')
+vim.keymap.set('n', '<ESC>', function()
+	local ns = vim.api.nvim_get_namespaces()['nvim.multicursor']
+	if ns and #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, {}) > 0 then
+		vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+	end
+	vim.cmd.nohlsearch()
+end, { desc = 'Clear multicursor and search highlight' })
 -- cursor movements on windows
 vim.keymap.set('n', '<C-j>', '<C-w>j')
 vim.keymap.set('n', '<C-k>', '<C-w>k')
