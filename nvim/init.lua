@@ -1,6 +1,5 @@
 require('plugins')
 require('general')
-require('fileexplorer')
 require('keymaps')
 require('commands')
 require('lsps')

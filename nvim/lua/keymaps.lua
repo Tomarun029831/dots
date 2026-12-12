@@ -67,8 +67,12 @@ local function get_root()
   local root = vim.fs.root(0, { '.git', 'Cargo.toml', 'package.json', 'Makefile' })
   return root or vim.fn.getcwd()
 end
-vim.keymap.set('n', '<leader>e', function ()
-	if MiniFiles.close() == nil then MiniFiles.open(vim.api.nvim_buf_get_name(0)) end
+vim.keymap.set('n', '<leader>e', function()
+	if vim.bo.filetype=='directory' or vim.fn.isdirectory(vim.api.nvim_buf_get_name(0))==1 then
+		vim.cmd.bdelete();
+	else
+		vim.cmd.edit(vim.fn.getcwd())
+	end
 end)
 vim.keymap.set('n', '<leader> ', function ()
 	MiniPick.builtin.files(nil, {source = {cwd=get_root()}})
