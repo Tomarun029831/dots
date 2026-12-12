@@ -4,6 +4,7 @@ vim.cmd([[
 	let g:loaded_perl_provider = 0
 	let g:loaded_python3_provider = 0
 	let g:loaded_ruby_provider = 0
+	set mouse=
 ]])
 require('vim._core.ui2').enable()
 vim.o.termguicolors = true
@@ -12,7 +13,7 @@ vim.lsp.log.set_level("OFF")
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.wrap = false
-vim.o.shell = 'nu'
+if vim.fn.executable("nu")==1 then vim.o.shell = 'nu' end
 vim.o.tabstop = 4
 vim.o.shiftwidth = 4
 vim.o.softtabstop = 4
